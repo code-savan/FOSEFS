@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - FulfillOS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#666666",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#191919",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Strict B&W - Removing all shadows and forcing sharp corners */
+        * {
+            box-shadow: none !important;
+            border-radius: 0px !important;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display">
+<!-- Header Navigation -->
+<header class="w-full border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex justify-between items-center bg-background-light dark:bg-background-dark">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-slate-900 dark:bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-background-light dark:text-background-dark text-sm">inventory_2</span>
+</div>
+<span class="text-lg font-bold tracking-tighter uppercase">FulfillOS</span>
+</div>
+<div class="flex items-center gap-6">
+<a href="../fulfillos_landing_page/code.html" class="text-xs font-medium uppercase tracking-widest hover:text-primary transition-colors">Home</a>
+<a href="../fulfillos_dashboard/code.html" class="text-xs font-medium uppercase tracking-widest hover:text-primary transition-colors">Dashboard</a>
+<a href="#" class="text-xs font-medium uppercase tracking-widest hover:text-primary transition-colors">Support</a>
+<a href="#" class="text-xs font-medium uppercase tracking-widest hover:text-primary transition-colors">Documentation</a>
+</div>
+</header>
+<!-- Main Content: Centered Login Panel -->
+<main class="flex-grow flex flex-col items-center justify-center p-6">
+<div class="w-full max-w-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-neutral-900 p-8">
+<div class="mb-8">
+<h1 class="text-2xl font-bold tracking-tight uppercase mb-1">Login to System</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Enter your administrative credentials</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                        Email Address
+                    </label>
+<input class="w-full px-4 py-3 bg-transparent border border-slate-300 dark:border-slate-700 focus:border-slate-900 dark:focus:border-slate-100 outline-none transition-colors text-slate-900 dark:text-slate-100" placeholder="admin@fulfillos.com" type="email"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                            Password
+                        </label>
+<a class="text-[10px] uppercase tracking-widest text-slate-500 hover:text-slate-900 dark:hover:text-slate-100" href="#">Forgot?</a>
+</div>
+<input class="w-full px-4 py-3 bg-transparent border border-slate-300 dark:border-slate-700 focus:border-slate-900 dark:focus:border-slate-100 outline-none transition-colors text-slate-900 dark:text-slate-100" placeholder="••••••••" type="password"/>
+</div>
+<button type="button" onclick="window.location.href='../fulfillos_dashboard/code.html'" class="w-full py-4 bg-slate-900 dark:bg-slate-100 text-slate-100 dark:text-slate-900 font-bold uppercase tracking-[0.2em] text-sm hover:bg-primary dark:hover:bg-primary transition-colors">
+                    Authenticate
+                </button>
+</form>
+<!-- Demo Credentials -->
+<div class="mt-10 pt-6 border-t border-slate-100 dark:border-slate-800 text-center">
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mb-3">System Access Demo</p>
+<div class="bg-slate-50 dark:bg-neutral-800/50 p-4 border border-dashed border-slate-200 dark:border-slate-700">
+<div class="text-xs font-mono flex flex-col gap-1">
+<p class="text-slate-600 dark:text-slate-400">Email: <span class="text-slate-900 dark:text-slate-100">demo@fulfillos.com</span></p>
+<p class="text-slate-600 dark:text-slate-400">Password: <span class="text-slate-900 dark:text-slate-100">password123</span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- System Status Bar -->
+<div class="mt-8 flex gap-8">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-green-500"></span>
+<span class="text-[10px] uppercase tracking-widest font-bold opacity-60">System Online</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-slate-400"></span>
+<span class="text-[10px] uppercase tracking-widest font-bold opacity-60">v2.4.0-Stable</span>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 dark:border-slate-800 px-6 py-4 flex justify-center bg-background-light dark:bg-background-dark">
+<p class="text-[10px] uppercase tracking-widest text-slate-500">
+            © 2024 FulfillOS Logistical Systems. All Rights Reserved.
+        </p>
+</footer>
+</body></html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FulfillOS - Inventory Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#666666",
+              "background-light": "#f7f7f7",
+              "background-dark": "#191919",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #191919;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-background-light dark:bg-background-dark">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="bg-primary size-8 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">terminal</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-sm font-bold tracking-tighter uppercase">FulfillOS</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest leading-none">Admin Terminal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-slate-100 transition-colors" href="../fulfillos_dashboard/code.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-xs font-medium uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary border-l-2 border-primary" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-xs font-medium uppercase tracking-wider">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-slate-100 transition-colors" href="../fulfillos_orders/code.html">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-xs font-medium uppercase tracking-wider">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-slate-100 transition-colors" href="../fulfillos_staff/code.html">
+<span class="material-symbols-outlined">badge</span>
+<span class="text-xs font-medium uppercase tracking-wider">Staff</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-slate-100 transition-colors" href="../fulfillos_analytics/code.html">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-xs font-medium uppercase tracking-wider">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-slate-100 transition-colors" href="../fulfillos_logs/code.html">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="text-xs font-medium uppercase tracking-wider">Logs</span>
+</a>
+<div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-xs font-medium uppercase tracking-wider">Settings</span>
+</a>
+</div>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2">
+<div class="size-8 bg-slate-800 flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="size-full object-cover" data-alt="User avatar profile picture silhouette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpRqOW2ToXsbxO3nomVGstZ225qccmAiDTpg_bP8nt587warwLgYLlL7Vz4tgzKuBTgLvIYg3f0DFqVKF2H2uWQwOTG5knjG5qQ7fFVv11k71YLWSW7EGSVTQi8QbuY32M_BzKMr4kv252TwsJx-_3Im1Ub7KWQKt3zC90AerwUTQ8Ahw3LyK7WSSlgrXFJAzVt_oqw3U8do2HzVEzYx2aTj6X-mvnCYeXhYAqu9z9XC-tFv7P0zFaUEjue9ntJDXSBiZfRhVypWo"/>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-[10px] font-bold uppercase truncate">System_Admin</span>
+<span class="text-[8px] text-slate-500 truncate">ID: X772-BASE</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-6 shrink-0">
+<div class="flex items-center gap-6 flex-1">
+<h2 class="text-sm font-bold uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                        Inventory Management
+                    </h2>
+<div class="flex-1 max-w-md relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 h-9 pl-10 pr-4 text-[10px] font-mono focus:ring-1 focus:ring-primary focus:border-primary placeholder:text-slate-600 uppercase" placeholder="SEARCH SKU OR PRODUCT..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-9 flex items-center justify-center border border-slate-200 dark:border-slate-800 hover:bg-slate-800">
+<span class="material-symbols-outlined text-sm">notifications</span>
+</button>
+<button class="bg-primary hover:bg-primary/80 text-white px-4 h-9 text-[10px] font-bold uppercase tracking-tighter flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New SKU
+                    </button>
+</div>
+</header>
+<!-- Filters & Stats -->
+<div class="px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#151515]">
+<div class="flex gap-2">
+<button class="px-3 h-7 bg-primary text-white text-[10px] font-bold uppercase">All Stock</button>
+<button class="px-3 h-7 border border-slate-200 dark:border-slate-800 text-slate-500 text-[10px] font-bold uppercase hover:bg-slate-800">Low Stock</button>
+<button class="px-3 h-7 border border-slate-200 dark:border-slate-800 text-slate-500 text-[10px] font-bold uppercase hover:bg-slate-800">Out of Stock</button>
+<button class="px-3 h-7 border border-slate-200 dark:border-slate-800 text-slate-500 text-[10px] font-bold uppercase hover:bg-slate-800">Inbound</button>
+</div>
+<div class="flex items-center gap-6 text-[10px] font-mono text-slate-500">
+<div class="flex gap-2">
+<span>TOTAL_SKU:</span>
+<span class="text-slate-100">1,248</span>
+</div>
+<div class="flex gap-2">
+<span>LOW_WARN:</span>
+<span class="text-primary font-bold">12</span>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="flex-1 overflow-auto p-6">
+<div class="border border-slate-200 dark:border-slate-800">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">SKU ID</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Product Name</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Category</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Stock Level</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Location (Aisle/Bin)</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-[11px]">
+<!-- Row 1: Normal -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-4 text-primary">SKU-A0921-X</td>
+<td class="px-4 py-4 uppercase font-semibold">Tactical Storage Case L</td>
+<td class="px-4 py-4 text-slate-500">Hard Goods</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 h-1 bg-slate-800 overflow-hidden">
+<div class="h-full bg-slate-400 w-3/4"></div>
+</div>
+<span>422 / 600</span>
+</div>
+</td>
+<td class="px-4 py-4">AISLE-04 / BIN-22</td>
+<td class="px-4 py-4 text-right">
+<button class="material-symbols-outlined text-sm text-slate-500 hover:text-slate-100">more_vert</button>
+</td>
+</tr>
+<!-- Row 2: Low Stock High Contrast -->
+<tr class="bg-slate-800/20 dark:bg-primary/10 border-l-4 border-l-primary">
+<td class="px-4 py-4 text-primary">SKU-B1102-Y</td>
+<td class="px-4 py-4 uppercase font-semibold">Lithium Polymer Battery</td>
+<td class="px-4 py-4 text-slate-500">Electronics</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 h-1 bg-slate-800 overflow-hidden">
+<div class="h-full bg-primary w-1/5"></div>
+</div>
+<span class="text-primary font-bold">12 / 500 (LOW)</span>
+</div>
+</td>
+<td class="px-4 py-4">AISLE-12 / BIN-08</td>
+<td class="px-4 py-4 text-right">
+<button class="material-symbols-outlined text-sm text-primary">warning</button>
+</td>
+</tr>
+<!-- Row 3: Normal -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-4 text-primary">SKU-C8819-M</td>
+<td class="px-4 py-4 uppercase font-semibold">Nylon Utility Cord 50m</td>
+<td class="px-4 py-4 text-slate-500">Survival</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 h-1 bg-slate-800 overflow-hidden">
+<div class="h-full bg-slate-400 w-full"></div>
+</div>
+<span>800 / 800</span>
+</div>
+</td>
+<td class="px-4 py-4">AISLE-01 / BIN-45</td>
+<td class="px-4 py-4 text-right">
+<button class="material-symbols-outlined text-sm text-slate-500 hover:text-slate-100">more_vert</button>
+</td>
+</tr>
+<!-- Row 4: Low Stock -->
+<tr class="bg-slate-800/20 dark:bg-primary/10 border-l-4 border-l-primary">
+<td class="px-4 py-4 text-primary">SKU-D0442-Z</td>
+<td class="px-4 py-4 uppercase font-semibold">Insulated Thermal Liner</td>
+<td class="px-4 py-4 text-slate-500">Textiles</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 h-1 bg-slate-800 overflow-hidden">
+<div class="h-full bg-primary w-1/6"></div>
+</div>
+<span class="text-primary font-bold">4 / 150 (LOW)</span>
+</div>
+</td>
+<td class="px-4 py-4">AISLE-09 / BIN-11</td>
+<td class="px-4 py-4 text-right">
+<button class="material-symbols-outlined text-sm text-primary">warning</button>
+</td>
+</tr>
+<!-- Row 5: Normal -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-4 text-primary">SKU-E7710-P</td>
+<td class="px-4 py-4 uppercase font-semibold">High-Tensile Carabiner</td>
+<td class="px-4 py-4 text-slate-500">Climbing</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 h-1 bg-slate-800 overflow-hidden">
+<div class="h-full bg-slate-400 w-1/2"></div>
+</div>
+<span>54 / 100</span>
+</div>
+</td>
+<td class="px-4 py-4">AISLE-04 / BIN-02</td>
+<td class="px-4 py-4 text-right">
+<button class="material-symbols-outlined text-sm text-slate-500 hover:text-slate-100">more_vert</button>
+</td>
+</tr>
+<!-- Row 6: Normal -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-4 text-primary">SKU-F2231-G</td>
+<td class="px-4 py-4 uppercase font-semibold">Hydration Bladder 2L</td>
+<td class="px-4 py-4 text-slate-500">Accessories</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 h-1 bg-slate-800 overflow-hidden">
+<div class="h-full bg-slate-400 w-2/3"></div>
+</div>
+<span>210 / 300</span>
+</div>
+</td>
+<td class="px-4 py-4">AISLE-15 / BIN-99</td>
+<td class="px-4 py-4 text-right">
+<button class="material-symbols-outlined text-sm text-slate-500 hover:text-slate-100">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Terminal Status Bar -->
+<footer class="h-8 bg-slate-200 dark:bg-slate-800 flex items-center justify-between px-4 shrink-0 text-[10px] font-mono uppercase">
+<div class="flex gap-4">
+<span class="flex items-center gap-1"><span class="size-1.5 bg-green-500"></span> SYNC_ACTIVE</span>
+<span class="text-slate-500">DB: MAIN_CLUSTER_01</span>
+</div>
+<div class="flex gap-4 items-center">
+<span class="text-slate-500">REGION: NORTH_A1</span>
+<span class="text-slate-100">TS: 2023-11-24:14:22:09</span>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

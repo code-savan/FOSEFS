@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FulfillOS | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#666666",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#191919",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-background-dark z-20">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="bg-primary text-white p-1">
+<span class="material-symbols-outlined text-2xl">warehouse</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight">FulfillOS</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Warehouse Mgmt</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto p-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary border-l-2 border-primary" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border-l-2 border-transparent transition-colors" href="../fulfillos_orders/code.html">
+<span class="material-symbols-outlined text-xl">receipt_long</span>
+<span class="text-sm font-medium">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border-l-2 border-transparent transition-colors" href="../fulfillos_inventory/code.html">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border-l-2 border-transparent transition-colors" href="../fulfillos_staff/code.html">
+<span class="material-symbols-outlined text-xl">badge</span>
+<span class="text-sm font-medium">Staff</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border-l-2 border-transparent transition-colors" href="../fulfillos_analytics/code.html">
+<span class="material-symbols-outlined text-xl">monitoring</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border-l-2 border-transparent transition-colors" href="../fulfillos_logs/code.html">
+<span class="material-symbols-outlined text-xl">list_alt</span>
+<span class="text-sm font-medium">Logs</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<button onclick="window.location.href='../fulfillos_auth_page/code.html'" class="flex items-center gap-3 px-3 py-2 w-full text-slate-600 dark:text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- Topbar -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex items-center justify-between px-8 shrink-0">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-900 border-none text-sm px-10 py-2 focus:ring-1 focus:ring-primary" placeholder="Search orders, SKUs, staff..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold uppercase tracking-tighter">Alex Reynolds</p>
+<p class="text-[10px] text-slate-500">System Admin</p>
+</div>
+<div class="w-8 h-8 bg-slate-200 dark:bg-slate-800 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Professional male user profile portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp_Vazhf5a9fRsfcrUlf1VOMFAczUqPmmORzxx5v-WBrDUuCRLdjknY17M7cbkojz0OqFMJXGoMJyiJZ2_jn6UC8bdJwy9Kse1FXaZJojdyDTmrYyPhBUV4Kl_Ai4lK8zDjANYOzI_ppa3383xaDvDP1BPlsqPjd0hjYHYnrw_C4JQiPZpeIz9M9DS3bRkGQw31SiB7wubs3Mpu_Wy_zgWXN80LXyZr1SmAwx4vOEtn727X3FXjCIWVkIjTHa3b-uNL8AePmYXkss"/>
+</div>
+</div>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-8">
+<!-- KPI Strip -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border border-slate-200 dark:border-slate-800">
+<div class="p-6 border-r border-b lg:border-b-0 border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark">
+<p class="text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-1">Orders Today</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold">1,240</span>
+<span class="text-xs text-green-500 font-bold mb-1">+12%</span>
+</div>
+</div>
+<div class="p-6 border-r border-b lg:border-b-0 border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark">
+<p class="text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-1">Fulfillment Rate</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold">98.2%</span>
+<span class="text-xs text-slate-400 mb-1">Target 99%</span>
+</div>
+</div>
+<div class="p-6 border-r border-b md:border-b-0 border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark">
+<p class="text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-1">Active Staff</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold">42</span>
+<span class="text-xs text-blue-500 mb-1">On Shift</span>
+</div>
+</div>
+<div class="p-6 bg-white dark:bg-background-dark">
+<p class="text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-1 text-red-500">Low Stock SKUs</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold text-red-500">12</span>
+<span class="text-xs text-slate-400 mb-1">Requires Action</span>
+</div>
+</div>
+</div>
+<!-- Fulfillment Pipeline & Live Feed -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Kanban Pipeline -->
+<div class="lg:col-span-8 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-bold uppercase tracking-widest">Fulfillment Pipeline</h3>
+<button class="text-[10px] font-bold uppercase underline text-slate-500">Manage Board</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<!-- Pending -->
+<div class="space-y-3">
+<div class="flex items-center justify-between py-1 border-b-2 border-slate-300 dark:border-slate-700">
+<span class="text-[10px] font-bold uppercase tracking-tighter">Pending</span>
+<span class="text-[10px] font-mono bg-slate-200 dark:bg-slate-800 px-1">14</span>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-mono font-bold text-primary">#ORD-8821</span>
+<span class="text-[9px] bg-red-500/10 text-red-500 px-1 font-bold">URGENT</span>
+</div>
+<p class="text-xs font-semibold">12 units • Mixed Apparel</p>
+<p class="text-[10px] text-slate-500">Added 12m ago</p>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 space-y-2 opacity-80">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-mono font-bold text-primary">#ORD-8825</span>
+</div>
+<p class="text-xs font-semibold">3 units • Electronics</p>
+<p class="text-[10px] text-slate-500">Added 18m ago</p>
+</div>
+</div>
+<!-- Picking -->
+<div class="space-y-3">
+<div class="flex items-center justify-between py-1 border-b-2 border-primary">
+<span class="text-[10px] font-bold uppercase tracking-tighter">Picking</span>
+<span class="text-[10px] font-mono bg-primary text-white px-1">08</span>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-primary p-3 space-y-2 relative overflow-hidden">
+<div class="absolute top-0 left-0 h-1 bg-primary w-2/3"></div>
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-mono font-bold text-primary">#ORD-8812</span>
+<span class="text-[10px] font-bold">Picking...</span>
+</div>
+<p class="text-xs font-semibold">5 units • Home Decor</p>
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+<span class="text-[10px] text-slate-500">Assignee: J. Doe</span>
+</div>
+</div>
+</div>
+<!-- Packing -->
+<div class="space-y-3">
+<div class="flex items-center justify-between py-1 border-b-2 border-slate-300 dark:border-slate-700">
+<span class="text-[10px] font-bold uppercase tracking-tighter">Packing</span>
+<span class="text-[10px] font-mono bg-slate-200 dark:bg-slate-800 px-1">05</span>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-mono font-bold text-primary">#ORD-8798</span>
+</div>
+<p class="text-xs font-semibold">1 unit • Kitchenware</p>
+<p class="text-[10px] text-slate-500">Wait: 4m</p>
+</div>
+</div>
+<!-- Shipped -->
+<div class="space-y-3">
+<div class="flex items-center justify-between py-1 border-b-2 border-green-500">
+<span class="text-[10px] font-bold uppercase tracking-tighter">Shipped</span>
+<span class="text-[10px] font-mono bg-green-500 text-white px-1">112</span>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-300 dark:border-slate-700 p-3 flex flex-col items-center justify-center gap-2 opacity-50">
+<span class="material-symbols-outlined text-xl">local_shipping</span>
+<span class="text-[10px] uppercase font-bold">Recently Dispatched</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Feed Table -->
+<div class="lg:col-span-4 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-bold uppercase tracking-widest">Live Order Feed</h3>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase text-slate-500">Live</span>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+<th class="px-4 py-2 text-[10px] font-bold uppercase text-slate-500 tracking-tighter">Order ID</th>
+<th class="px-4 py-2 text-[10px] font-bold uppercase text-slate-500 tracking-tighter">Status</th>
+<th class="px-4 py-2 text-[10px] font-bold uppercase text-slate-500 tracking-tighter text-right">Time</th>
+</tr>
+</thead>
+<tbody class="text-xs">
+<tr class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-4 py-3 font-mono font-bold">#ORD-9021</td>
+<td class="px-4 py-3"><span class="bg-blue-500 text-white text-[9px] px-1 font-bold">INCOMING</span></td>
+<td class="px-4 py-3 text-right text-slate-400">0s</td>
+</tr>
+<tr class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-4 py-3 font-mono font-bold">#ORD-9019</td>
+<td class="px-4 py-3"><span class="bg-blue-500 text-white text-[9px] px-1 font-bold">INCOMING</span></td>
+<td class="px-4 py-3 text-right text-slate-400">12s</td>
+</tr>
+<tr class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-4 py-3 font-mono font-bold">#ORD-9015</td>
+<td class="px-4 py-3"><span class="bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[9px] px-1 font-bold uppercase">Queued</span></td>
+<td class="px-4 py-3 text-right text-slate-400">1m</td>
+</tr>
+<tr class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-4 py-3 font-mono font-bold">#ORD-9012</td>
+<td class="px-4 py-3"><span class="bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[9px] px-1 font-bold uppercase">Queued</span></td>
+<td class="px-4 py-3 text-right text-slate-400">2m</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-4 py-3 font-mono font-bold">#ORD-9008</td>
+<td class="px-4 py-3"><span class="bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[9px] px-1 font-bold uppercase">Queued</span></td>
+<td class="px-4 py-3 text-right text-slate-400">5m</td>
+</tr>
+</tbody>
+</table>
+<div class="p-3 border-t border-slate-200 dark:border-slate-800 text-center">
+<button class="text-[10px] font-bold uppercase tracking-widest text-primary hover:underline">View All Active Feed</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Stats / Details -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="p-6 bg-slate-900 text-white flex flex-col justify-between">
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest mb-4 opacity-70">Warehouse Heatmap</h4>
+<div class="h-32 w-full bg-slate-800 flex items-center justify-center border border-slate-700 relative overflow-hidden">
+<div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(45deg, #666 25%, transparent 25%, transparent 50%, #666 50%, #666 75%, transparent 75%, transparent); background-size: 20px 20px;"></div>
+<span class="text-[10px] font-bold uppercase tracking-tighter z-10">Sector Alpha High Activity</span>
+</div>
+</div>
+<div class="mt-4 flex gap-4">
+<div class="flex-1">
+<p class="text-[10px] uppercase text-slate-500 font-bold">Storage Capacity</p>
+<p class="text-lg font-bold">84.2%</p>
+</div>
+<div class="flex-1">
+<p class="text-[10px] uppercase text-slate-500 font-bold">Avg Pack Time</p>
+<p class="text-lg font-bold">2.4m</p>
+</div>
+</div>
+</div>
+<div class="border border-slate-200 dark:border-slate-800 p-6 bg-white dark:bg-background-dark">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-xs font-bold uppercase tracking-widest">Active System Notifications</h4>
+<span class="text-[10px] bg-primary/20 text-primary px-2 font-bold uppercase tracking-tighter">03 Critical</span>
+</div>
+<div class="space-y-3">
+<div class="flex gap-3 items-start border-l-2 border-red-500 pl-3">
+<div class="flex-1">
+<p class="text-xs font-bold">Printer #04 Failure</p>
+<p class="text-[10px] text-slate-500">Thermal label jam in Sector B.</p>
+</div>
+<span class="text-[10px] text-slate-400 font-mono">09:42</span>
+</div>
+<div class="flex gap-3 items-start border-l-2 border-primary pl-3">
+<div class="flex-1">
+<p class="text-xs font-bold">Inventory Sync Complete</p>
+<p class="text-[10px] text-slate-500">Shopify store synced with 10,402 items.</p>
+</div>
+<span class="text-[10px] text-slate-400 font-mono">09:30</span>
+</div>
+<div class="flex gap-3 items-start border-l-2 border-slate-300 pl-3">
+<div class="flex-1">
+<p class="text-xs font-bold">New Staff Shift Logged</p>
+<p class="text-[10px] text-slate-500">8 warehouse associates checked in.</p>
+</div>
+<span class="text-[10px] text-slate-400 font-mono">08:00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

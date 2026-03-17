@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FulfillOS | System Logs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#666666",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#191919",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .terminal-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-primary/20 bg-background-light dark:bg-background-dark flex flex-col">
+<div class="p-6 border-b border-primary/20">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">package_2</span>
+</div>
+<div>
+<h1 class="text-sm font-bold uppercase tracking-widest">FulfillOS</h1>
+<p class="text-[10px] text-slate-500 uppercase">Logistics Unit 01</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 p-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 rounded transition-colors" href="../fulfillos_dashboard/code.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-xs font-medium uppercase tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 rounded transition-colors" href="../fulfillos_inventory/code.html">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span class="text-xs font-medium uppercase tracking-tight">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 rounded transition-colors" href="../fulfillos_orders/code.html">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+<span class="text-xs font-medium uppercase tracking-tight">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 rounded transition-colors" href="../fulfillos_staff/code.html">
+<span class="material-symbols-outlined text-xl">badge</span>
+<span class="text-xs font-medium uppercase tracking-tight">Staff</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 rounded transition-colors" href="../fulfillos_analytics/code.html">
+<span class="material-symbols-outlined text-xl">monitoring</span>
+<span class="text-xs font-medium uppercase tracking-tight">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary text-white rounded transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">terminal</span>
+<span class="text-xs font-medium uppercase tracking-tight">System Logs</span>
+</a>
+<div class="pt-4 pb-2 px-3">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Settings</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-primary/10 rounded transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-xs font-medium uppercase tracking-tight">Preferences</span>
+</a>
+</nav>
+<div class="p-4 border-t border-primary/20">
+<div class="flex items-center gap-3 px-2 py-3 bg-primary/5 rounded border border-primary/10">
+<div class="size-8 rounded bg-slate-300 dark:bg-slate-700 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="User profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlhV7NXOIFJeA2HGelgehGDZPm0qtKClywlkBDN3mp8eL9jl0yplmpDRt8XY6-n4p9xDEFUNQ1L3mhprC7aUboSDmdI5i1wOqRTURyB8WopewumWRn9tJFerXykwsQDH7VQ_49w9DyuyBb0_pL2qDIFkVABuXxb9NNM71DDw2ssUPEhn8oewN2hNE5KiCPUWL_08essJsuxp-Uma8veHPsyRe5HWTbGU8oP_qN_rCpzozhru6mHD9tFG2OR-UEnLeJqu-kB862x1E"/>
+</div>
+<div class="overflow-hidden">
+<p class="text-[10px] font-bold truncate">SYSTEM ADMIN</p>
+<p class="text-[10px] text-slate-500 truncate">Sess: 0x8F22A</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Header -->
+<header class="h-16 border-b border-primary/20 flex items-center justify-between px-8 bg-white dark:bg-background-dark">
+<div class="flex items-center gap-4">
+<h2 class="text-sm font-bold uppercase tracking-widest">Log Stream <span class="text-primary font-mono ml-2">v4.0.2</span></h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-500/10 text-green-500 border border-green-500/20">
+<span class="size-1 bg-green-500 rounded-full mr-1.5"></span> LIVE
+                    </span>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-1.5 text-slate-500 hover:bg-primary/10 rounded transition-colors">
+<span class="material-symbols-outlined text-xl">filter_list</span>
+</button>
+<button class="p-1.5 text-slate-500 hover:bg-primary/10 rounded transition-colors">
+<span class="material-symbols-outlined text-xl">download</span>
+</button>
+<div class="h-4 w-px bg-primary/20 mx-1"></div>
+<button class="p-1.5 text-slate-500 hover:bg-primary/10 rounded transition-colors">
+<span class="material-symbols-outlined text-xl">delete_sweep</span>
+</button>
+</div>
+</header>
+<!-- Search & Filter Bar -->
+<div class="p-4 bg-primary/5 border-b border-primary/20 flex gap-4">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-white dark:bg-slate-900 border border-primary/20 rounded px-10 py-1.5 text-xs font-mono focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Search by Order ID, SKU, or Staff..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 bg-primary text-white text-[10px] font-bold uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+                        ALL EVENTS
+                    </button>
+<button class="px-4 py-1.5 bg-white dark:bg-slate-900 text-slate-500 border border-primary/20 text-[10px] font-bold uppercase tracking-wider rounded hover:bg-primary/5 transition-colors">
+                        ERRORS
+                    </button>
+<button class="px-4 py-1.5 bg-white dark:bg-slate-900 text-slate-500 border border-primary/20 text-[10px] font-bold uppercase tracking-wider rounded hover:bg-primary/5 transition-colors">
+                        INVENTORY
+                    </button>
+</div>
+</div>
+<!-- Terminal Feed -->
+<div class="flex-1 overflow-y-auto terminal-scroll bg-background-light dark:bg-background-dark p-6">
+<div class="max-w-5xl mx-auto space-y-px font-mono text-xs">
+<!-- Log Entries -->
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:22:45.02</span>
+<span class="text-green-500 font-bold shrink-0">[SYS]</span>
+<div class="flex-1 text-slate-700 dark:text-slate-300">
+                            Order <span class="text-primary font-bold">#1021</span> status updated from <span class="bg-primary/10 px-1">READY</span> to <span class="bg-primary/10 px-1">PICKING</span>
+</div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Automation_v2</span>
+</div>
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:22:41.15</span>
+<span class="text-blue-500 font-bold shrink-0">[INV]</span>
+<div class="flex-1 text-slate-700 dark:text-slate-300">
+                            Inventory updated for SKU <span class="underline decoration-primary/40">SKU-442</span>: Qty incremented by +24 (Wh_Zone_C)
+                        </div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Scanner_44</span>
+</div>
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:22:38.92</span>
+<span class="text-purple-500 font-bold shrink-0">[OPS]</span>
+<div class="flex-1 text-slate-700 dark:text-slate-300">
+                            Staff <span class="font-bold italic">John</span> assigned to Order <span class="text-primary font-bold">#1023</span> (Priority: High)
+                        </div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Auth_Manager</span>
+</div>
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:22:35.00</span>
+<span class="text-red-500 font-bold shrink-0">[ERR]</span>
+<div class="flex-1 text-red-600 dark:text-red-400/80 bg-red-500/5 px-2">
+                            Critical error: Database timeout during batch update (Thread_0x992)
+                        </div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Kernel_Err</span>
+</div>
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:22:30.21</span>
+<span class="text-green-500 font-bold shrink-0">[SYS]</span>
+<div class="flex-1 text-slate-700 dark:text-slate-300">
+                            New manifest generated: <span class="border-b border-primary/20 italic">MFT-88922-A</span> (Carrier: UPS)
+                        </div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Printer_Srv</span>
+</div>
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:22:22.55</span>
+<span class="text-blue-500 font-bold shrink-0">[INV]</span>
+<div class="flex-1 text-slate-700 dark:text-slate-300">
+                            Threshold alert: SKU <span class="underline decoration-primary/40">SKU-099</span> below safety stock level (Zone_D)
+                        </div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Stock_Mon</span>
+</div>
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:22:15.02</span>
+<span class="text-green-500 font-bold shrink-0">[SYS]</span>
+<div class="flex-1 text-slate-700 dark:text-slate-300">
+                            Heartbeat check: All nodes operational (9/9)
+                        </div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Watchdog</span>
+</div>
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:22:10.88</span>
+<span class="text-purple-500 font-bold shrink-0">[OPS]</span>
+<div class="flex-1 text-slate-700 dark:text-slate-300">
+                            Staff <span class="font-bold italic">Sarah_W</span> logged into Terminal_04 (Role: Supervisor)
+                        </div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Security</span>
+</div>
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:21:59.12</span>
+<span class="text-green-500 font-bold shrink-0">[SYS]</span>
+<div class="flex-1 text-slate-700 dark:text-slate-300">
+                            Batch process <span class="bg-primary/10 px-1">DAILY_RECON</span> completed in 1.2s
+                        </div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Scheduler</span>
+</div>
+<div class="group flex items-start gap-4 p-2 hover:bg-primary/5 rounded-sm transition-colors">
+<span class="text-slate-400 shrink-0 select-none">14:21:45.02</span>
+<span class="text-blue-500 font-bold shrink-0">[INV]</span>
+<div class="flex-1 text-slate-700 dark:text-slate-300">
+                            Inventory updated for SKU <span class="underline decoration-primary/40">SKU-201</span>: Qty decremented by -1 (Order #1021)
+                        </div>
+<span class="text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 uppercase">Picking_App</span>
+</div>
+</div>
+</div>
+<!-- Footer Stats -->
+<footer class="h-10 bg-white dark:bg-background-dark border-t border-primary/20 flex items-center justify-between px-6 text-[10px] font-mono text-slate-500">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+<span>API: OK</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+<span>DB: CONNECTED</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+<span>WS: SYNCED</span>
+</div>
+</div>
+<div>
+                    LOAD: 12% | MEM: 144MB | UPS: 99.99%
+                </div>
+</footer>
+</main>
+</div>
+</body></html>
